@@ -36,7 +36,22 @@ export const WaitingRoom = ({ roomId, userId, onLogout }) => {
       </div>
     );
   if (!game) {
-    return <div className="text-center text-red-500 p-10">Conectando...</div>;
+    return (
+      <div className="text-center p-10 flex flex-col items-center">
+        <h3 className="text-xl font-bold text-red-600 mb-2">
+          ⚠️ Sala no encontrada
+        </h3>
+        <p className="text-gray-600 mb-6">
+          La sala <strong>{roomId}</strong> no existe o ha sido eliminada.
+        </p>
+        <button
+          onClick={onLogout}
+          className="bg-red-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700 transition shadow-md cursor-pointer"
+        >
+          Volver al Inicio
+        </button>
+      </div>
+    );
   }
 
   const isAdmin = game.adminId === userId;
